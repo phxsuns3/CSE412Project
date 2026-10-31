@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cse412
+    ports:
+    - "5433:5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cse412"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+  loader:
+    build: .
+    command: sh -c "python InitializeDB.py && python LoadData.py"
+    depends_on:
+      db:
+        condition: service_healthy
