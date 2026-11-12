@@ -3,6 +3,16 @@ DROP TABLE IF EXISTS inning CASCADE;
 DROP TABLE IF EXISTS game CASCADE;
 DROP TABLE IF EXISTS team CASCADE;
 
+CREATE TABLE bet (
+    id SERIAL PRIMARY KEY,
+    sportsbook VARCHAR NOT NULL,
+    odds INT NOT NULL,
+    CONSTRAINT chk_moneyline_odds
+        CHECK (
+            (Odds >= 100 AND Odds <= 10000)OR (Odds <= -100 AND Odds >= -10000)
+        )
+);
+
 -- Strong entity: Team
 CREATE TABLE team (
     team_id    INTEGER      PRIMARY KEY,

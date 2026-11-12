@@ -6,9 +6,7 @@ from InitializeDB import getConnection
 
 
 API_URL = "https://statsapi.mlb.com/api/v1"
-START_DATE = "2023-03-20"
-END_DATE = "2023-10-05"
-SEASON = 2023
+SEASONS = [2022,2023,2024,2025]
 
 TABLE_KEYS = {
     "team": ["team_id"],
@@ -130,7 +128,7 @@ def fetch_team_stats(team_ids, seasons):
         for team_id in team_ids:
             data = get_json(
                 f"teams/{team_id}/stats",
-                season=season,
+                season=season-1,
                 stats="season",
                 group="hitting,pitching,fielding",
             )
@@ -162,20 +160,24 @@ def clean_dataframe(table, dataframe):
     return dataframe.dropna(subset=keys).drop_duplicates(subset=keys)
 
 
-def fetch_dataframes(start_date, end_date, seasons):
-    schedule = get_json(
-        "schedule",
-        sportId=1,
-        startDate=start_date,
-        endDate=end_date,
-        gameType="R",
-        hydrate="linescore",
-    )
-    games_json = [
-        game
-        for date in schedule.get("dates", [])
-        for game in date.get("games", [])
-    ]
+def fetch_dataframes(seasons):
+    if isinstance(seasons, int):
+        seasons = [seasons]
+
+    games_json = []
+    for season in seasons:
+        schedule = get_json(
+            "schedule",
+            sportId=1,
+            season=season,
+            gameType="R",
+            hydrate="linescore",
+        )
+        games_json.extend(
+            game
+            for date in schedule.get("dates", [])
+            for game in date.get("games", [])
+        )
 
     teams = pd.DataFrame(
         [
@@ -238,11 +240,7 @@ def insert_dataframe(connection, table, dataframe):
 
 
 def load_all_mlb_data():
-    dataframes = fetch_dataframes(
-        START_DATE,
-        END_DATE,
-        [SEASON],
-    )
+    dataframes = fetch_dataframes(SEASONS)
 
     connection = getConnection()
     try:
