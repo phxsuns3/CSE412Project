@@ -1,9 +1,16 @@
+import os
+
 import psycopg2
+from psycopg2.extras import RealDictCursor
 
 
 def getConnection():
     return psycopg2.connect(
-        "host=db port=5432 dbname=cse412 user=postgres password=postgres"
+        host=os.getenv("DB_HOST", "localhost"),
+        port=os.getenv("DB_PORT", "5433"),
+        dbname="cse412",
+        user="postgres",
+        password="postgres",
     )
 
 
@@ -20,7 +27,7 @@ def initializeDB():
 
 def executeQuery(query, params=None, fetch=True):
     connection = getConnection()
-    cursor = connection.cursor()
+    cursor = connection.cursor(cursor_factory=RealDictCursor)
     cursor.execute(query, params)
     results = cursor.fetchall() if fetch else None
 

@@ -15,7 +15,22 @@ services:
 
   loader:
     build: .
-    command: sh -c "python InitializeDB.py && python LoadData.py"
+    command: sh -c "cd Database && python InitializeDB.py && python LoadData.py"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
     depends_on:
       db:
         condition: service_healthy
+
+  backend:
+    build: .
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "8000:8000"
+    depends_on:
+      loader:
+        condition: service_completed_successfully
