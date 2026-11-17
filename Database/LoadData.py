@@ -149,9 +149,7 @@ def fetch_team_stats(team_ids, seasons):
 
 def clean_dataframe(table, dataframe):
     for column in dataframe.columns.intersection(INTEGER_COLUMNS):
-        dataframe[column] = pd.to_numeric(dataframe[column], errors="coerce").astype(
-            "Int64"
-        )
+        dataframe[column] = pd.to_numeric(dataframe[column], errors="coerce").astype("Int64")
 
     for column in dataframe.columns.intersection(DECIMAL_COLUMNS):
         dataframe[column] = pd.to_numeric(dataframe[column], errors="coerce")
