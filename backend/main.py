@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from Database.InitializeDB import executeQuery
 
@@ -13,3 +13,17 @@ def GetRootPage():
 @app.get("/games")
 def GetAllGames():
     return executeQuery("SELECT * FROM game")
+
+@app.get("/bets")
+def GetAllBets():
+    return executeQuery("SELECT id, sportsbook, odds FROM bet ORDER BY id")
+
+@app.delete("/bets/{bet_id}")
+def DeleteBet(bet_id: int):
+    deleted = executeQuery(
+        "DELETE FROM bet WHERE id = %s RETURNING id, sportsbook, odds",
+        (bet_id,),
+    )
+    if not deleted:
+        raise HTTPException(status_code=404, detail=f"Bet {bet_id} not found")
+    return deleted[0]
