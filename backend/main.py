@@ -1,10 +1,12 @@
 from fastapi import FastAPI, HTTPException
 
 from Database.InitializeDB import executeQuery
+from backend.prediction import router as prediction_router
 
 #FastAPI by default runs on http://localhost:8000/
 #See Swagger docs at http://localhost:8000/docs
 app = FastAPI()
+app.include_router(prediction_router)
 
 @app.get('/')
 def GetRootPage():
