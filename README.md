@@ -40,7 +40,8 @@ The Prediction supports 6 types of bets: Moneyline (winner), Total Runs, Runs fr
 
 **DISCLAIMER: THIS IS NOT FINANCIAL ADVICE. ESTIMATED ODDS ARE PURELY MATHEMATICAL BASED ON HISTORICAL DATA AND DO NOT REPRESENT RANDOM VARIABLES AND EVENTS THAT OCCUR DURING GAMES.**
 
-### 3. Stop and Teardown the Database
+### 3. Stop and Teardown the Container
+This kills the backend and frontend servers, and will remove the database.
 ```bash
 docker compose down
 ```
