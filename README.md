@@ -18,10 +18,7 @@ docker compose ps
 ```bash
 docker compose down
 ```
-
-
----
-
+open frontend in browser with http://localhost:3000/
 
 ```
 
