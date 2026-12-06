@@ -8,6 +8,8 @@ Database settings are configured in `.env`(see `.env.example`). The credentials 
 
 This project uses Docker for easy and reliable setup. Please follow the instructions below to initialize the project's services. You will need to have Docker desktop installed and running on your machine.
 
+## Running the App
+
 ### 1. Start the System - Docker Container that initializes Postgres DB, Backend, Frontend
 ```bash
 docker compose up -d
