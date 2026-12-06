@@ -6,7 +6,7 @@ from InitializeDB import getConnection
 
 
 API_URL = "https://statsapi.mlb.com/api/v1"
-SEASONS = [2022,2023,2024,2025]
+SEASONS = [2022, 2023, 2024, 2025, 2026, 2027]
 
 TABLE_KEYS = {
     "team": ["team_id"],
