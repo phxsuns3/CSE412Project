@@ -5,10 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 from Database.InitializeDB import executeQuery
+from backend.prediction import router as prediction_router
 
 # FastAPI by default runs on http://localhost:8000/
 # See Swagger docs at http://localhost:8000/docs
 app = FastAPI()
+app.include_router(prediction_router)
 
 # Allows the Vite dev server (npm run dev) to call the API directly.
 # In Docker the frontend's nginx proxies /api -> backend, so CORS isn't needed there.
